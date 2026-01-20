@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Self-Efficacy Assessment</title>
+    <style>
+        :root {
+            --maroon: #660000;
+            --maroon-dark: #4d0000;
+            --maroon-light: #8a3333;
+            --white: #ffffff;
+            --gray-light: #f5f5f5;
+            --gray-medium: #d1d1d1;
+            --gray-dark: #5a5a5a;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: var(--maroon);
+            border-bottom: 3px solid var(--maroon);
+            padding-bottom: 15px;
+            margin-bottom: 10px;
+        }
+        h1::before {
+            content: "🎓 ";
+        }
+        .instructions {
+            margin-bottom: 30px;
+            background: linear-gradient(to right, #fff5f5, var(--white));
+            padding: 20px;
+            border-left: 5px solid var(--maroon);
+            border-radius: 0 8px 8px 0;
+            font-size: 1.05em;
+        }
+        .instructions strong {
+            color: var(--maroon);
+        }
+        .item {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--gray-light);
+            border-radius: 8px;
+            border-left: 4px solid var(--maroon);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(102, 0, 0, 0.15);
+        }
+        .item p {
+            font-weight: 500;
+            color: var(--maroon-dark);
+            margin-bottom: 15px;
+        }
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .slider-value {
+            min-width: 50px;
+            height: 50px;
+            background: var(--maroon);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(102, 0, 0, 0.3);
+        }
+        .slider-wrapper {
+            flex: 1;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 12px;
+            border-radius: 6px;
+            background: linear-gradient(to right, var(--gray-medium), var(--maroon));
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 4px solid var(--maroon);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            box-shadow: 0 4px 12px rgba(102, 0, 0, 0.4);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 4px solid var(--maroon);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75em;
+            color: var(--gray-dark);
+            margin-top: 8px;
+            padding: 0 5px;
+        }
+        .scale-labels span {
+            text-align: center;
+            max-width: 80px;
+        }
+        .btn {
+            background: var(--maroon);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.15em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(102, 0, 0, 0.3);
+        }
+        .btn:hover {
+            background: var(--maroon-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 0, 0, 0.4);
+        }
+        #results {
+            margin-top: 40px;
+            display: none;
+            padding: 30px;
+            border: 3px solid var(--maroon);
+            border-radius: 12px;
+            background: linear-gradient(to bottom, #fff5f5, var(--white));
+        }
+        #results h2 {
+            color: var(--maroon);
+            margin-bottom: 20px;
+        }
+        .feedback-box {
+            margin-top: 15px;
+            padding: 20px;
+            background: var(--white);
+            border-left: 5px solid var(--maroon);
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .feedback-box strong {
+            color: var(--maroon);
+            font-size: 1.1em;
+        }
+        .score-display {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 12px;
+            padding: 10px 15px;
+            background: var(--gray-light);
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .score-display .score-value {
+            color: var(--maroon);
+            font-size: 1.3em;
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; }
+            .btn { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Teacher’s Sense of Efficacy Scale</h1>
+    <p><em>Based on Tschannen-Moran & Woolfolk Hoy (2001) + Dr. Andy's AI Self-Efficacy Scale (2026)</em></p>
+
+    <div class="instructions">
+        <strong>Directions:</strong> This questionnaire is designed to help us gain a better understanding of the kinds of things that create difficulties for teachers in their school activities. Please indicate your opinion about each of the statements by selecting the appropriate number from 1 (Nothing) to 9 (A Great Deal).
+    </div>
+
+    <form id="efficacyForm">
+        <div id="surveyItems"></div>
+        <button type="button" class="btn" onclick="calculateResults()">Calculate My Scores & Get Feedback</button>
+    </form>
+
+    <div id="results">
+        <h2>Your Efficacy Profile</h2>
+        <div id="scoreOutput"></div>
+        <div id="feedbackOutput"></div>
+        <button type="button" class="btn" style="margin-top:20px; background:#5a5a5a;" onclick="window.print()">Print Results for Class</button>
+    </div>
+</div>
+
+<script>
+    const items = [
+        { id: 1, text: "How much can you do to get through to the most difficult students?", cat: "engagement" },
+        { id: 2, text: "How much can you do to help your students think critically?", cat: "engagement" },
+        { id: 3, text: "How much can you do to control disruptive behavior in the classroom?", cat: "management" },
+        { id: 4, text: "How much can you do to motivate students who show low interest in school work?", cat: "engagement" },
+        { id: 5, text: "To what extent can you make your expectations clear about student behavior?", cat: "management" },
+        { id: 6, text: "How much can you do to get students to believe they can do well in school work?", cat: "engagement" },
+        { id: 7, text: "How well can you respond to difficult questions from your students?", cat: "instruction" },
+        { id: 8, text: "How well can you establish routines to keep activities running smoothly?", cat: "management" },
+        { id: 9, text: "How much can you do to help your students value learning?", cat: "engagement" },
+        { id: 10, text: "How much can you gauge student comprehension of what you have taught?", cat: "instruction" },
+        { id: 11, text: "To what extent can you craft good questions for your students?", cat: "instruction" },
+        { id: 12, text: "How much can you do to foster student creativity?", cat: "engagement" },
+        { id: 13, text: "How much can you do to get children to follow classroom rules?", cat: "management" },
+        { id: 14, text: "How much can you do to improve the understanding of a student who is failing?", cat: "engagement" },
+        { id: 15, text: "How much can you do to calm a student who is disruptive or noisy?", cat: "management" },
+        { id: 16, text: "How well can you establish a classroom management system with each group of students?", cat: "management" },
+        { id: 17, text: "How much can you do to adjust your lessons to the proper level for individual students?", cat: "instruction" },
+        { id: 18, text: "How much can you use a variety of assessment strategies?", cat: "instruction" },
+        { id: 19, text: "How well can you keep a few problem students from ruining an entire lesson?", cat: "management" },
+        { id: 20, text: "To what extent can you provide an alternative explanation or example when students are confused?", cat: "instruction" },
+        { id: 21, text: "How well can you respond to defiant students?", cat: "management" },
+        { id: 22, text: "How much can you assist families in helping their children do well in school?", cat: "engagement" },
+        { id: 23, text: "How well can you implement alternative strategies in your classroom?", cat: "instruction" },
+        { id: 24, text: "How well can you provide appropriate challenges for very capable students?", cat: "instruction" },
+        // AI Dimension
+        { id: 25, text: "How much can you do to integrate AI tools to personalize learning for diverse students?", cat: "ai" },
+        { id: 26, text: "How much can you do to teach students to use AI ethically and critically?", cat: "ai" },
+        { id: 27, text: "To what extent can you use AI to streamline your lesson planning and resource creation?", cat: "ai" },
+        { id: 28, text: "How well can you adapt your instruction to account for AI’s impact on traditional assessment?", cat: "ai" },
+        { id: 29, text: "How much can you do to support students with low digital literacy in an AI-integrated classroom?", cat: "ai" }
+    ];
+
+    const surveyContainer = document.getElementById('surveyItems');
+
+    items.forEach(item => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'item';
+        itemDiv.innerHTML = `
+            <p>${item.id}. ${item.text}</p>
+            <div class="slider-container">
+                <div class="slider-value" id="val${item.id}">5</div>
+                <div class="slider-wrapper">
+                    <input type="range"
+                           name="q${item.id}"
+                           id="q${item.id}"
+                           min="1"
+                           max="9"
+                           value="5"
+                           oninput="document.getElementById('val${item.id}').textContent = this.value">
+                    <div class="scale-labels">
+                        <span>Nothing</span>
+                        <span>Very Little</span>
+                        <span>Some Influence</span>
+                        <span>Quite a Bit</span>
+                        <span>A Great Deal</span>
+                    </div>
+                </div>
+            </div>
+        `;
+        surveyContainer.appendChild(itemDiv);
+    });
+
+    function calculateResults() {
+    const formData = new FormData(document.getElementById('efficacyForm'));
+    const scores = { engagement: [], instruction: [], management: [], ai: [] };
+    
+    items.forEach(item => {
+        const val = formData.get(`q${item.id}`);
+        if (val) scores[item.cat].push(parseInt(val));
+    });
+
+    const avg = (arr) => arr.length ? (arr.reduce((a,b) => a+b, 0) / arr.length) : 0;
+
+    const results = {
+        engagement: avg(scores.engagement),
+        instruction: avg(scores.instruction),
+        management: avg(scores.management),
+        ai: avg(scores.ai)
+    };
+
+    displayResults(results);
+}
+
+function displayResults(res) {
+    document.getElementById('results').style.display = 'block';
+    const output = document.getElementById('scoreOutput');
+    output.innerHTML = `
+        <div class="score-display">Student Engagement <span class="score-value">${res.engagement.toFixed(1)} / 9</span></div>
+        <div class="score-display">Instructional Strategies <span class="score-value">${res.instruction.toFixed(1)} / 9</span></div>
+        <div class="score-display">Classroom Management <span class="score-value">${res.management.toFixed(1)} / 9</span></div>
+        <div class="score-display">AI Integration <span class="score-value">${res.ai.toFixed(1)} / 9</span></div>
+    `;
+
+    const feedbackMatrix = {
+        engagement: {
+            low: "It’s common to feel unsure about how to motivate students who seem disinterested. In this class, we’ll explore <strong>Self-Determination Theory</strong>. You'll learn how to build autonomy and relatedness so that you don't feel like you're 'forcing' students to learn, but rather inviting them in.",
+            mid: "You have a good start on building rapport! To move forward, focus on the skill of <strong>fostering student value</strong>. We will look at how to make content relevant to students' lives so they begin to see the intrinsic worth of the activities you design.",
+            high: "You have a strong sense of how to reach students! This confidence will allow you to focus on <strong>fostering student creativity</strong> and high-level critical thinking. Use your rapport to push students into their 'stretch zones' during our clinical observations."
+        },
+        instruction: {
+            low: "Adjusting lessons on the fly or providing alternative explanations can feel overwhelming. We will build your toolkit in <strong>Scaffolding</strong>. Once you understand how to break down complex tasks, you'll feel much more capable of helping a student who is 'stuck.'",
+            mid: "You are comfortable with the basics of teaching! Your next growth area is <strong>Differentiated Instruction</strong>—learning how to provide appropriate challenges for your most capable students while simultaneously supporting those who are struggling.",
+            high: "You feel very confident in your delivery! This is an excellent foundation for mastering <strong>Formative Assessment</strong>. Your goal this semester is to use your instructional confidence to 'read the room' and gauge comprehension in real-time using diverse strategies."
+        },
+        management: {
+            low: "Classroom management is often the biggest 'unknown' for new teachers. We will shift the focus from 'discipline' to <strong>Proactive Management</strong>. You'll learn to establish routines and clear expectations that prevent disruptive behavior before it even starts.",
+            mid: "You have a solid handle on the 'rhythm' of a classroom! Let's focus on the skill of <strong>smooth transitions</strong> and responding to defiance without losing the momentum of your lesson. Effort here will pay off in a much calmer teaching environment.",
+            high: "Your high confidence in management suggests you are ready for <strong>Relational Discipline</strong>. Instead of just following rules, you can focus on building a classroom community where students follow routines because they feel a sense of belonging and respect."
+        },
+        ai: {
+            low: "AI can feel like a distraction or a threat to integrity. We will look at <strong>AI as a Scaffold</strong>. You'll learn how to use these tools to simplify your prep time and provide personalized support for students who have low digital literacy.",
+            mid: "You're already seeing the potential of AI! Focus now on <strong>Critical AI Literacy</strong>. Learn how to teach your students to use these tools ethically and critically, ensuring they don't replace their own thinking but rather enhance it.",
+            high: "You are a 'Digital Pioneer'! With this level of efficacy, you can lead the way in <strong>AI-Integrated Assessment</strong>. Focus on how to design assignments that are 'AI-resilient' or that use AI to provide students with immediate, personalized feedback."
+        }
+    };
+
+    let feedbackHTML = "<h3>🌱 Your Professional Growth Journey</h3>";
+    feedbackHTML += `<p><em>Expert knowledge is the 'fuel' for teacher efficacy. Here is how your current perceptions align with the skills we are building:</em></p>`;
+
+    const categories = [
+        { key: 'engagement', label: 'Student Engagement' },
+        { key: 'instruction', label: 'Instructional Strategies' },
+        { key: 'management', label: 'Classroom Management' },
+        { key: 'ai', label: 'AI Integration' }
+    ];
+
+    categories.forEach(cat => {
+        const score = res[cat.key];
+        let tier = score < 5 ? 'low' : (score <= 7 ? 'mid' : 'high');
+        let content = feedbackMatrix[cat.key][tier];
+
+        feedbackHTML += `
+            <div class="feedback-box">
+                <strong>${cat.label}</strong><br>
+                ${content}
+            </div>`;
+    });
+
+    document.getElementById('feedbackOutput').innerHTML = feedbackHTML;
+    window.scrollTo(0, document.body.scrollHeight);
+}
+</script>
+
+</body>
+</html>
